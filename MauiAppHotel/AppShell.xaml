@@ -9,6 +9,11 @@
     Title="MauiAppHotel">
 
     <ShellContent
+    Title="Calculo Reserva"
+    ContentTemplate="{DataTemplate pages:MainPage}"
+    Route="Calculo" />
+
+    <ShellContent
     Title="Reservas"
     ContentTemplate="{DataTemplate pages:ReservaPage}"
     Route="reserva" />
@@ -18,7 +23,12 @@
     ContentTemplate="{DataTemplate pages:SobrePage}"
     Route="sobre" />
 
-    
+    <ShellContent
+    Title="Resumo"
+    ContentTemplate="{DataTemplate pages:ResumoPage}"
+    Route="resumo" />
+
+
 
     <Shell.FlyoutFooter>
         <Grid Padding="15">

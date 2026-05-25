@@ -1,103 +1,168 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:pageModels="clr-namespace:MauiAppHotel.PageModels"             
-             xmlns:models="clr-namespace:MauiAppHotel.Models"
-             xmlns:controls="clr-namespace:MauiAppHotel.Pages.Controls"
-             xmlns:pullToRefresh="clr-namespace:Syncfusion.Maui.Toolkit.PullToRefresh;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="MauiAppHotel.Pages.MainPage"
-             x:DataType="pageModels:MainPageModel"
-             x:Name="OverviewPage"
-             Title="{Binding Today}">
+             Title="Nova Reserva"
+             BackgroundColor="#1E1E1E">
 
-    <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior
-                BindingContext="{Binding Path=BindingContext, Source={x:Reference OverviewPage}, x:DataType=ContentPage}"
-                EventName="NavigatedTo"
-                Command="{Binding NavigatedToCommand}" />
-        <toolkit:EventToCommandBehavior
-                BindingContext="{Binding Path=BindingContext, Source={x:Reference OverviewPage}, x:DataType=ContentPage}"
-                EventName="NavigatedFrom"
-                Command="{Binding NavigatedFromCommand}" />
-        <toolkit:EventToCommandBehavior
-                BindingContext="{Binding Path=BindingContext, Source={x:Reference OverviewPage}, x:DataType=ContentPage}"
-                EventName="Appearing"                
-                Command="{Binding AppearingCommand}" />
-    </ContentPage.Behaviors>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
 
-    <ContentPage.Resources>
-        <ResourceDictionary>
-            <toolkit:InvertedBoolConverter x:Key="InvertedBoolConverter" />
-        </ResourceDictionary>
-    </ContentPage.Resources>
+            <Label Text=" Reserva de Hotel"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Margin="0,10,0,5"/>
 
-    <Grid>
-        <pullToRefresh:SfPullToRefresh
-            IsRefreshing="{Binding IsRefreshing}"
-            RefreshCommand="{Binding RefreshCommand}">
-            <pullToRefresh:SfPullToRefresh.PullableContent>
-                <ScrollView>
-                    <Grid Padding="{StaticResource LayoutPadding}" RowSpacing="{StaticResource LayoutSpacing}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
+            <Label Text="Preencha os dados abaixo para realizar sua reserva."
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   TextColor="#AAAAAA"
+                   HorizontalTextAlignment="Center"/>
 
-                        <Label Grid.Row="0" Text="Task Categories" Style="{StaticResource Title2}" SemanticProperties.HeadingLevel="Level1"/>
-                        <controls:CategoryChart Grid.Row="1" />
-                        <Label Grid.Row="2" Text="Projects" Style="{StaticResource Title2}" SemanticProperties.HeadingLevel="Level1"/>
-                        <CollectionView Grid.Row="3" ItemsSource="{Binding Projects}"
-                                        Margin="-7.5,0"
-                                        MinimumHeightRequest="250"
-                                        x:Name="ProjectsCollectionView"
-                                        SelectionMode="Single"
-                                        SelectedItem="{Binding SelectedProject}"
-                                        SelectionChangedCommand="{Binding NavigateToProjectCommand, Source={RelativeSource AncestorType={x:Type pageModels:MainPageModel}}, x:DataType=pageModels:MainPageModel}"
-                                        SelectionChangedCommandParameter="{Binding SelectedProject}">
-                            <CollectionView.ItemsLayout>
-                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="7.5"/>
-                            </CollectionView.ItemsLayout>
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="models:Project">
-                                    <controls:ProjectCardView WidthRequest="200" />
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                        <Grid Grid.Row="4" MinimumHeightRequest="44">
-                            <Label Text="Tasks" Style="{StaticResource Title2}" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level1"/>
-                            <ImageButton 
-                                Source="{StaticResource IconClean}"
-                                HorizontalOptions="End"
-                                VerticalOptions="Center"
-                                Aspect="Center"
-                                HeightRequest="44"
-                                WidthRequest="44"
-                                IsVisible="{Binding HasCompletedTasks}"
-                                Command="{Binding CleanTasksCommand}"
-                                SemanticProperties.Description="Clean tasks" />
-                        </Grid>
-                        <VerticalStackLayout Grid.Row="5" Spacing="15"
-                            BindableLayout.ItemsSource="{Binding Tasks}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate>
-                                    <controls:TaskView TaskCompletedCommand="{Binding TaskCompletedCommand, Source={RelativeSource AncestorType={x:Type pageModels:MainPageModel}}, x:DataType=pageModels:MainPageModel}" />
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-                    </Grid>
-                </ScrollView>
-            </pullToRefresh:SfPullToRefresh.PullableContent>
-        </pullToRefresh:SfPullToRefresh>
+            <BoxView HeightRequest="1" Color="#444444" Margin="0,5"/>
 
-        <controls:AddButton 
-            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
-            Command="{Binding AddTaskCommand}"
-            ToolTipProperties.Text="Add task"
-            SemanticProperties.Description="Add task" />
-    </Grid>
+            <!-- Nome do Hóspede -->
+            <Label Text="Nome do Hóspede:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <Entry x:Name="entryNome"
+                       Placeholder="Digite seu nome completo"
+                       PlaceholderColor="#666666"
+                       TextColor="White"
+                       BackgroundColor="Transparent"/>
+            </Border>
+
+            <!-- Adultos -->
+            <Label Text="Adultos:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Stepper x:Name="stepperAdultos"
+                             Minimum="1"
+                             Maximum="10"
+                             Increment="1"
+                             Value="1"
+                             ValueChanged="OnStepperAdultosChanged"/>
+                    <Label x:Name="labelAdultos"
+                           Text="1 adulto(s)"
+                           VerticalOptions="Center"
+                           FontSize="16"
+                           TextColor="White"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Crianças -->
+            <Label Text="Crianças:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Stepper x:Name="stepperCriancas"
+                             Minimum="0"
+                             Maximum="10"
+                             Increment="1"
+                             Value="0"
+                             ValueChanged="OnStepperCriancasChanged"/>
+                    <Label x:Name="labelCriancas"
+                           Text="0 criança(s)"
+                           VerticalOptions="Center"
+                           FontSize="16"
+                           TextColor="White"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Tipo de Quarto -->
+            <Label Text="Tipo de Quarto:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <Picker x:Name="pickerTipoQuarto"
+                        Title="Selecione o tipo de quarto"
+                        TitleColor="#666666"
+                        TextColor="White"
+                        BackgroundColor="Transparent">
+                    <Picker.Items>
+                        <x:String>Standard</x:String>
+                        <x:String>Luxo</x:String>
+                        <x:String>Super Luxo</x:String>
+                        <x:String>Suite</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Border>
+
+            <!-- Número de Quartos -->
+            <Label Text="Número de Quartos:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Stepper x:Name="stepperQuartos"
+                             Minimum="1"
+                             Maximum="10"
+                             Increment="1"
+                             Value="1"
+                             ValueChanged="OnStepperQuartosChanged"/>
+                    <Label x:Name="labelQuantidade"
+                           Text="1 quarto(s)"
+                           VerticalOptions="Center"
+                           FontSize="16"
+                           TextColor="White"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Data de Entrada -->
+            <Label Text="Check-in:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <DatePicker x:Name="datePickerEntrada"
+                            Format="dd/MM/yyyy"
+                            TextColor="White"
+                            BackgroundColor="Transparent"/>
+            </Border>
+
+            <!-- Data de Saída -->
+            <Label Text="Check-out:" FontAttributes="Bold" TextColor="#CCCCCC"/>
+            <Border BackgroundColor="#2C2C2C" Stroke="#444444" StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6"/>
+                </Border.StrokeShape>
+                <DatePicker x:Name="datePickerSaida"
+                            Format="dd/MM/yyyy"
+                            TextColor="White"
+                            BackgroundColor="Transparent"/>
+            </Border>
+
+            <BoxView HeightRequest="1" Color="#444444" Margin="0,5"/>
+
+            <Button Text="Avançar"
+                    BackgroundColor="#3A3A3A"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="8"
+                    BorderColor="#666666"
+                    BorderWidth="1"
+                    Clicked="OnReservarClicked"
+                    Margin="0,5"/>
+
+            <Button Text="Sobre o App"
+                    BackgroundColor="Transparent"
+                    TextColor="#AAAAAA"
+                    FontSize="14"
+                    Clicked="OnSobreClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
